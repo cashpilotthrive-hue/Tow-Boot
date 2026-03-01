@@ -16,7 +16,7 @@ as described below.
 ### Clone the repository
 
 ```shell
-git clone https://github.com/cashpilotthrive-hue/Tow-Boot.git
+git clone https://github.com/<your-fork>/Tow-Boot.git
 cd Tow-Boot
 ```
 
