@@ -13,7 +13,7 @@ jobs:
     name: Generate devices matrix
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: DeterminateSystems/nix-installer-action@v4
@@ -30,7 +30,7 @@ jobs:
       matrix:
         device: ${{ fromJson(needs.generate-devices-matrix.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: DeterminateSystems/nix-installer-action@v4
@@ -51,7 +51,7 @@ jobs:
           archive=$(readlink -f result)
           cp --dereference "$archive" "${archive#*-}"
       - name: Upload archive to Artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           path: '*.tar.xz'
           if-no-files-found: error
@@ -60,7 +60,7 @@ jobs:
     name: Build docs
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: DeterminateSystems/nix-installer-action@v4
@@ -70,7 +70,7 @@ jobs:
           archive=$(readlink -f result)
           cp --dereference "$archive" "${archive#*-}"
       - name: Upload archive to Artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           path: '*.tar.xz'
           if-no-files-found: error
@@ -82,7 +82,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Download archives from Artifacts
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
       - name: Generate _checksums.txt
         run: shasum -a 256 * | sort --key 2 --stable > _checksums.txt
         working-directory: artifact
